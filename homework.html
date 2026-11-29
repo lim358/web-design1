@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #667eea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #3333;
+}
+
+h2 {
+    text-align: center;
+    color: #667eea;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #764ba2;
+}
+
+#result {
+    margin-top: 15px;
+    color: green;
+    white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<form id="registerForm">
+    <h2>Student Registration</h2>
+
+    <label>First Name</label>
+    <input type="text" id="firstName"
+    minlength="4" maxlength="10" required>
+
+    <label>Last Name</label>
+    <input type="text" id="lastName"
+    minlength="4" maxlength="10" required>
+
+    <label>Nick Name</label>
+    <input type="text" id="nickName">
+
+    <label>Gender</label>
+    <div class="options">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div>
+
+    <label>Email</label>
+    <input type="email" id="email" required>
+
+    <label>Subjects</label>
+    <div class="options">
+        <label><input type="checkbox" name="subjects" value="Khmer"> ភាសាខ្មែរ </label>
+        <label><input type="checkbox" name="subjects" value="Mathematic"> គណិតវិទ្យា </label>
+        <label><input type="checkbox" name="subjects" value="English"> អង់គ្លេស </label>
+        <label><input type="checkbox" name="subjects" value="General"> ចំណេះដឹកទូទៅ </label>
+    </div>
+
+    <button type="submit">Register</button>
+
+    <div id="result"></div>
+</form>
+
+<script>
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const first = document.getElementById("firstName").value.trim();
+    const last = document.getElementById("lastName").value.trim();
+    const nick = document.getElementById("nickName").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    const gender = document.querySelector(
+        'input[name="gender"]:checked'
+    ).value;
+
+    const subjects = Array.from(
+        document.querySelectorAll('input[name="subjects"]:checked')
+    ).map(item => item.value).join(", ");
+
+    document.getElementById("result").textContent =
+        "Registration Successful!\n" +
+        "Full Name: " + first + " " + last +
+        "\nNick Name: " + (nick || "N/A") +
+        "\nGender: " + gender +
+        "\nEmail: " + email +
+        "\nSubjects: " + (subjects || "None");
+});
+</script>
+
+</body>
+</html>
